@@ -1,4 +1,4 @@
-Louren Mayar Alves Cordeiro (26/10/2026)
+Louren Mayara Alves Cordeiro (26/10/2026)
 
 1-docker pull docker/welcome-to-docker -> Baixa a imagem do Docker Hub para a sua máquina
 2-docker run --detach --name task-final --publish 8080:80 docker/welcome-to-docker -> Cria e inicia um container a partir da image
