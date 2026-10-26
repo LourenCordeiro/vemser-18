@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Comandos do dia — 26/10/2026</title>
+  <style>
+    @page { margin: 18mm 16mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Calibri, Arial, sans-serif;
+      color: #1f2933;
+      line-height: 1.45;
+      margin: 0;
+      font-size: 11.5pt;
+    }
+    h1 {
+      font-size: 22pt;
+      margin: 0 0 4px;
+      color: #0f172a;
+    }
+    .meta {
+      color: #52606d;
+      margin: 0 0 18px;
+      font-size: 10.5pt;
+    }
+    h2 {
+      font-size: 13.5pt;
+      color: #0b3b6e;
+      border-bottom: 2px solid #dbe7f3;
+      padding-bottom: 4px;
+      margin: 22px 0 10px;
+    }
+    .intro {
+      background: #f4f8fb;
+      border-left: 4px solid #1d6fb8;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+    }
+    .cmd {
+      page-break-inside: avoid;
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border: 1px solid #e4e7eb;
+      border-radius: 8px;
+    }
+    .cmd code {
+      display: block;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 10pt;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 8px 10px;
+      border-radius: 5px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .cmd p {
+      margin: 8px 0 0;
+    }
+    .flag {
+      font-family: Consolas, "Courier New", monospace;
+      background: #eef2f7;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 10pt;
+    }
+    footer {
+      margin-top: 24px;
+      font-size: 9.5pt;
+      color: #7b8794;
+    }
+  </style>
+</head>
+<body>
+  <h1>Comandos do dia</h1>
+  <p class="meta">
+    26 de outubro de 2026 · Laboratório Docker · vemser-18<br />
+    Lista sem repetição, com os comandos válidos usados no terminal.
+  </p>
+
+  <p class="intro">
+    Hoje o foco foi o ciclo básico do Docker: criar e listar containers,
+    usar volume, construir uma imagem a partir de um Dockerfile e publicar
+    o site na porta 8080.
+  </p>
+
+  <h2>1. Navegação de pastas</h2>
+
+  <div class="cmd">
+    <code>cd 02-docker/</code>
+    <p>Entra na pasta do módulo Docker. No Git Bash, o comando precisa ser <span class="flag">cd</span> em minúsculas.</p>
+  </div>
+
+  <div class="cmd">
+    <code>cd 01-minha-primeira-imagem/</code>
+    <p>Entra na pasta do exercício da primeira imagem, onde estão o Dockerfile e o index.html.</p>
+  </div>
+
+  <h2>2. Containers e volumes</h2>
+
+  <div class="cmd">
+    <code>docker run -d --name meu-relogio alpine sh -c "while true; do date; sleep 2; done"</code>
+    <p>
+      Cria um container chamado <span class="flag">meu-relogio</span> a partir da imagem Alpine.
+      O <span class="flag">-d</span> roda em segundo plano. O loop imprime a data a cada 2 segundos
+      e impede o container de encerrar.
+    </p>
+  </div>
+
+  <div class="cmd">
+    <code>docker ps</code>
+    <p>Lista os containers em execução, com ID, imagem, status, portas e nome.</p>
+  </div>
+
+  <div class="cmd">
+    <code>docker rm -f meu-site</code>
+    <p>
+      Para e remove o container <span class="flag">meu-site</span>.
+      O <span class="flag">-f</span> (force) evita o passo extra de <span class="flag">docker stop</span>.
+    </p>
+  </div>
+
+  <div class="cmd">
+    <code>docker volume rm dados-web</code>
+    <p>Apaga o volume <span class="flag">dados-web</span>. O volume precisa estar sem container em uso.</p>
+  </div>
+
+  <div class="cmd">
+    <code>docker run -d --name meu-site -p 8080:80 -v dados-web:/usr/share/nginx/html nginx:alpine</code>
+    <p>
+      Sobe um Nginx em segundo plano. O <span class="flag">-p 8080:80</span> publica a porta 80 do
+      container na 8080 do computador. O <span class="flag">-v</span> cria ou reaproveita o volume
+      <span class="flag">dados-web</span> e o monta na pasta do site do Nginx.
+    </p>
+  </div>
+
+  <div class="cmd">
+    <code>docker rm -f portal-v1</code>
+    <p>
+      Para e remove o container <span class="flag">portal-v1</span>. Foi necessário porque a primeira
+      tentativa de subir essa imagem falhou: a porta 8080 ainda estava ocupada pelo <span class="flag">meu-site</span>.
+    </p>
+  </div>
+
+  <h2>3. Imagem própria</h2>
+
+  <div class="cmd">
+    <code>docker build -t lourencordeiro/minha-app:1.0 .</code>
+    <p>
+      Constrói uma imagem a partir do Dockerfile da pasta atual.
+      O <span class="flag">-t</span> define o nome e a versão: <span class="flag">lourencordeiro/minha-app:1.0</span>.
+      O ponto final é o contexto de build (a pasta atual).
+    </p>
+  </div>
+
+  <div class="cmd">
+    <code>docker image ls</code>
+    <p>Lista as imagens locais. Depois do build, a lista passou a incluir <span class="flag">lourencordeiro/minha-app:1.0</span>, além de <span class="flag">alpine</span> e <span class="flag">nginx:alpine</span>.</p>
+  </div>
+
+  <div class="cmd">
+    <code>docker run -d --name portal-v1 -p 8080:80 lourencordeiro/minha-app:1.0</code>
+    <p>
+      Sobe um container com a imagem criada no passo anterior. O site fica disponível em
+      <span class="flag">http://localhost:8080</span>. A primeira execução falhou porque a porta 8080
+      ainda estava em uso; depois de remover o <span class="flag">meu-site</span>, o comando funcionou.
+    </p>
+  </div>
+
+  <h2>4. Git (consulta)</h2>
+
+  <div class="cmd">
+    <code>git log --oneline --graph</code>
+    <p>Mostra o histórico de commits de forma compacta, com o desenho das branches e dos merges.</p>
+  </div>
+
+  <footer>
+    Comandos com erro de digitação (como <span class="flag">dcoker</span> e <span class="flag">CD</span>) foram omitidos.
+    Fonte: sessões do terminal de 26/10/2026 no repositório vemser-18.
+  </footer>
+</body>
+</html>
