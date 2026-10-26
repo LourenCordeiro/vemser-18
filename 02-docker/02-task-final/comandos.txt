@@ -1,2 +1,16 @@
 Louren Mayar Alves Cordeiro (26/10/2026)
 
+1-docker pull docker/welcome-to-docker -> Baixa a imagem do Docker Hub para a sua máquina
+2-docker run --detach --name task-final --publish 8080:80 docker/welcome-to-docker -> Cria e inicia um container a partir da image
+3-docker rm -f task-final -> força a remoção do container
+4- git clone https://github.com/docker/getting-started-todo-app -> Baixa o projeto que será utilizado como exercício
+5-cd getting-stated-todo-app  -> entra na pasta do projeto
+6- docker compose up --build --detach  -> ler o arquivo compose.yaml e sobre todos os serviços (frontend, API, banco de dados, interface de gerenciamento do banco e proxy)
+7-docker compose ps -> lista de containers que o compose subiu um por serviço.
+8-docker build --tag lourencordeiro/getting-started-todo-app .  -> constrói a imagem a partir do Dockerfile.
+9-docker run -d --name conteiner1 -p 8080:3000 lourencordeiro/getting-started-todo-app  -> sobe um container da image que foi criada.
+10-docker login -> atentica no Docker Hub pelo terminal.
+11-docker push lourencordeiro/getting-started-todo-app  -> envia a imagem para o Docker Hub (a partir daqui qualquer máquina conseguie fazer um pull)
+12-docker rm --force conteiner1  -> remove o conteiner criado (conteiner1)
+13-docker compose down --volumes -> remove todos os containers 
+ 
