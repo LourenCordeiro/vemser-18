@@ -15,7 +15,7 @@ class Arqueiro extends Personagem{
 
         if (critico) {
             dano *= 2;
-            System.out.println("ACERTO CRÍTICO!" + getNome() + " dispara flecha enfeitiçada em " +alvo.getNome() + " causando Dano Crítico: " + dano + "!");
+            System.out.println("ACERTO CRÍTICO! " + getNome() + " dispara flecha enfeitiçada em " +alvo.getNome() + " causando Dano Crítico: " + dano + "!");
         } else {
             System.out.println(getNome() + " dispara flecha em " + alvo.getNome() + " causando " + dano + " de dano.");
         }

@@ -44,7 +44,7 @@ class Personagem {
             vida = 0;   // Não fica negativo chegou em 0, morreu
             System.out.println(nome + " recebeu " + dano + " de dano e foi derrotado!");
         } else {
-            System.out.println(nome + " recebeu " + dano + " de dano. Resta: " + vida + "de vida");
+            System.out.println(nome + " recebeu " + dano + " de dano. Resta: " + vida + " de vida!");
         }
     }
     // Método de ataque vai ser o override das subclasses
@@ -54,7 +54,7 @@ class Personagem {
             return;
         }
         int dano = nivel * 10;
-        System.out.println(nome + " ataca" + alvo.getNome() + "!");
+        System.out.println(nome + " ataca " + alvo.getNome() + "!");
         alvo.receberDano(dano);
     }
 }
