@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8"> <!--garante que acentos e caracteres especiais sejam exibidos-->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Umbrella Care: plano de saúde acessível, com atendimento 24 horas, telemedicina e rede credenciada em todo o Brasil.">
+        <title> Início | Umbrella Care</title>
+        <link rel="icon" href="favicon.ico" type="image/x-icon">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+        <link rel="stylesheet" href="css/style.css">
+        <script src="js/script.js" defer></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+        <header class="cabecalho">
+            <div class="container cabecalho__topo">
+                <a href="index.html" class="logo">
+                    <img src="img/logo.jpeg" alt="Umbrella Care, página inicial" width="220" height="56">
+                </a>
+                <nav aria-label="Principal">
+                    <ul class="menu">
+                        <li><a href="index.html" aria-current="page">Início</a></li>
+                        <li><a href="planos.html">Planos e coberturas</a></li>
+                        <li><a href="contato.html">Cotação e atendimento</a></li>
+                    </ul>
+                </nav>
+            </div>
+    <div class="barra-acessibilidade">
+        <div class="container barra-acessibilidade__conteudo" role="group" aria-labelledby="titulo-acessibilidade">
+          <span id="titulo-acessibilidade" class="barra-acessibilidade__titulo">Acessibilidade:</span>
+          <button type="button" class="botao-acessibilidade" id="btn-aumentar-fonte">
+            A+ <span class="sr-only">Aumentar texto</span>
+          </button>
+          <button type="button" class="botao-acessibilidade" id="btn-diminuir-fonte">
+            A- <span class="sr-only">Diminuir texto</span>
+          </button>
+          <button type="button" class="botao-acessibilidade" id="btn-contraste" aria-pressed="false">
+            Alto contraste
+          </button>
+          <button type="button" class="botao-acessibilidade" id="btn-tema" aria-pressed="false">
+            Tema claro
+          </button>
+        </div>
+      </div>
+    </header>
+      <main id="conteudo-principal" tabindex="-1">
+        <figure class="destaque-imagem">
+            <img
+            id="imagem-banner"
+              src="./img/banner.jpeg"
+              alt="Hospital da Umbrella Care com equipe médica e leitos."
+              width="1200"
+              height="500"
+            >
+            <button type="button" id="btn-filtro-imagem" aria-label="Alternar filtro de imagem" aria-pressed="false">
+              Filtro de contraste na imagem
+            </button>
+            <figcaption>Exemplos de nossas instalações de atendimento</figcaption>
+          </figure>
+        <section class="hero" aria-labelledby="titulo-pagina">
+          <div class="container">
+            <h1 id="titulo-pagina">Plano de saúde acessível para você e sua família</h1>
+            <p class="hero__texto">
+              A Umbrella Care cuida de você com atendimento 24 horas, telemedicina e uma rede
+              credenciada em todo o Brasil. Tudo explicado em linguagem simples, sem letras miúdas.
+            </p>
+            <div class="hero__acoes">
+              <a class="botao botao--primario" href="planos.html">Conhecer os planos</a>
+              <a class="botao botao--secundario" href="contato.html">Pedir uma cotação</a>
+            </div>
+          </div>
+        </section>
+        <section class="secao" aria-labelledby="atendimento-banner">
+            <div class="container">
+              <h2 id="atendimento-banner">Atendimento humano, do primeiro contato à consulta!</h2>
+              <figure class="atendimento">
+                <img src="img/atendimento.jpeg" alt="" width="800" height="400" id="img-banner" class="banner__imagem">
+                <button type="button" class="botao botao--secundario" id="btn-filtro-atendimento" aria-pressed="false" aria-controls="img-banner">
+                  Filtro de contraste na imagem
+                </button>
+                <figcaption class="banner__legenda">
+                  Nossa central atende por telefone, chat e vídeo em Libras, todos os dias, 24 horas.
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+          <!-- DIFERENCIAIS -->
+          <section class="secao secao--alternada" aria-labelledby="titulo-diferenciais">
+            <div class="container">
+              <h2 id="titulo-diferenciais">Por que escolher a Umbrella Care?</h2>
+              <ul class="cards">
+                <li>
+                  <article class="card">
+                    <h3>Rede credenciada nacional</h3>
+                    <p>Mais de 12 mil médicos, clínicas, laboratórios e hospitais em todos os estados.</p>
+                  </article>
+                </li>
+                <li>
+                  <article class="card">
+                    <h3>Telemedicina 24 horas</h3>
+                    <p>Consulta por vídeo com clínico geral a qualquer hora, sem sair de casa.</p>
+                  </article>
+                </li>
+                <li>
+                  <article class="card">
+                    <h3>Atendimento em Libras</h3>
+                    <p>Central com intérpretes de Libras por videochamada para pessoas surdas.</p>
+                  </article>
+                </li>
+                <li>
+                  <article class="card">
+                    <h3>Autorização sem burocracia</h3>
+                    <p>A maioria das guias de exames é liberada em poucos minutos, pelo app ou pelo site.</p>
+                  </article>
+                </li>
+              </ul>
+            </div>
+          </section>
+          <section class="secao" aria-labelledby="titulo-guia">
+            <div class="container">
+              <h2 id="titulo-guia">Como pedir uma guia de autorização: </h2>
+              <figure class="infografico">
+                <img src="img/infografico.jpeg" width="800" height="300"
+                     alt="Passo a passo em 4 etapas: 1, acesse o aplicativo ou o site; 2, informe o número da sua carteirinha; 3, envie a foto do pedido médico; 4, receba a guia autorizada.">
+                <figcaption>Pedido de guia pelo aplicativo ou pelo site, em 4 etapas.</figcaption>
+              </figure>
+            </div>
+          </section>
+          <section class="secao secao--alternada" aria-labelledby="titulo-canais">
+            <div class="container">
+              <h2 id="titulo-canais">Canais de atendimento e emergência</h2>
+              <ul class="cards">
+                <li>
+                  <article class="card card--emergencia">
+                    <h3><span aria-hidden="true">⚠ </span>Emergência</h3>
+                    <p>Em caso de risco de vida, ligue imediatamente para o SAMU.</p>
+                    <a class="botao botao--alerta" href="tel:192">Ligar&nbsp;para&nbsp;o&nbsp;SAMU&nbsp;(192)</a>
+                  </article>
+                </li>
+                <li>
+                  <article class="card">
+                    <h3>Central 24 horas</h3>
+                    <p>Dúvidas, autorizações e orientação médica por telefone.</p>
+                    <a class="botao botao--primario" href="tel:+5508000000000">Ligar&nbsp;0800&nbsp;000&nbsp;0000</a>
+                  </article>
+                </li>
+                <li>
+                  <article class="card">
+                    <h3>Cotação e cadastro</h3>
+                    <p>Preencha o formulário e receba uma proposta em até 1 dia útil.</p>
+                    <a class="botao botao--primario" href="contato.html">Ir para o formulário</a>
+                  </article>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </main>
+        <!-- FOOTER -->
+        <footer class="rodape">
+            <div class="container rodape__grade">
+              <section aria-labelledby="rodape-empresa">
+                <h2 id="rodape-empresa" class="rodape__titulo">Umbrella Care</h2>
+                <p>Operadora fictícia criada para fins de estudo. Registro ANS nº 000.000 (ilustrativo).</p>
+                <p>Av. Exemplo, 1000, Recife, PE.</p>
+              </section>
+              <section aria-labelledby="rodape-ouvidoria">
+                <h2 id="rodape-ouvidoria" class="rodape__titulo">Ouvidoria</h2>
+                <p>Segunda a sexta, das 8h às 18h.</p>
+                <p><a href="tel:+5508000000001">0800&nbsp;000&nbsp;0001</a></p>
+                <p><a href="mailto:ouvidoria@vidaplena.example">ouvidoria@umbrellacare.example</a></p>
+              </section>
+              <section aria-labelledby="rodape-emergencia">
+                <h2 id="rodape-emergencia" class="rodape__titulo">Emergência</h2>
+                <p>SAMU: <a href="tel:192">192</a></p>
+                <p>Central 24 horas: <a href="tel:+5508000000000">0800&nbsp;000&nbsp;0000</a></p>
+              </section>
+            </div>
+            <small
+          >&copy; <span id="ano-atual"></span> Umbrella Care. Todos os direitos
+          reservados.</small
+        ><p class="rodape__copy">
+            <script>
+                document.getElementById("ano-atual").textContent = new Date().getFullYear();
+            </script>
+            </p>
+          </footer>
+        </body>
+        </html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Conheça os planos Individual, Familiar e Empresarial da Umbrella Care e a tabela de prazos de carência e coberturas.">
+        <title>Planos e coberturas | Umbrella Care</title>
+        <link rel="icon" href="favicon.ico" type="image/x-icon">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+        <link rel="stylesheet" href="css/style.css">
+        <script src="js/script.js" defer></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+        <header class="cabecalho">
+            <div class="container cabecalho__topo">
+                <a href="index.html" class="logo">
+                    <img src="img/logo.svg" alt="Umbrella Care, página inicial" width="220" height="56">
+                </a>
+                <nav aria-label="Principal">
+                    <ul class="menu">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="planos.html" aria-current="page">Planos e coberturas</a></li>
+                        <li><a href="contato.html">Cotação e atendimento</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="barra-acessibilidade">
+                <div class="container barra-acessibilidade__conteudo" role="group" aria-labelledby="titulo-acessibilidade">
+                    <span id="titulo-acessibilidade" class="barra-acessibilidade__titulo">Acessibilidade:</span>
+                    <button type="button" class="botao-acessibilidade" id="btn-aumentar-fonte">
+                        A+ <span class="sr-only">Aumentar texto</span>
+                    </button>
+                    <button type="button" class="botao-acessibilidade" id="btn-diminuir-fonte">
+                        A- <span class="sr-only">Diminuir texto</span>
+                    </button>
+                    <button type="button" class="botao-acessibilidade" id="btn-contraste" aria-pressed="false">
+                        Alto contraste
+                    </button>
+                    <button type="button" class="botao-acessibilidade" id="btn-tema" aria-pressed="false">
+                        Tema claro
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main id="conteudo-principal" tabindex="-1">
+
+            <section class="hero" aria-labelledby="titulo-pagina">
+                <div class="container hero__grade">
+                    <div>
+                        <h1 id="titulo-pagina">Planos e coberturas</h1>
+                        <p class="hero__texto">
+                            Compare as três modalidades e veja, na tabela, em quanto tempo cada tipo de
+                            atendimento fica liberado depois da contratação.
+                        </p>
+                    </div>
+                    <img src="img/plano.jpeg" alt="" width="480" height="240" class="hero__imagem">
+                </div>
+            </section>
+            <section class="secao secao--alternada" aria-labelledby="titulo-modalidades">
+                <div class="container">
+                    <h2 id="titulo-modalidades">Modalidades de plano</h2>
+                    <ul class="cards">
+                        <li>
+                            <article class="card">
+                                <h3>Individual</h3>
+                                <p>Para quem quer cuidar da própria saúde com liberdade de escolha.</p>
+                                <ul class="lista-beneficios">
+                                    <li>Consultas, exames e internações</li>
+                                    <li>Telemedicina 24 horas</li>
+                                    <li>Cobertura nacional de urgência</li>
+                                </ul>
+                            </article>
+                        </li>
+                        <li>
+                            <article class="card">
+                                <h3>Familiar</h3>
+                                <p>Uma só mensalidade para o titular e seus dependentes.</p>
+                                <ul class="lista-beneficios">
+                                    <li>Tudo do plano Individual</li>
+                                    <li>Pediatria e acompanhamento pré-natal</li>
+                                    <li>Desconto a partir do segundo dependente</li>
+                                </ul>
+                            </article>
+                        </li>
+                        <li>
+                            <article class="card">
+                                <h3>Empresarial</h3>
+                                <p>Para empresas a partir de 2 vidas, com gestão pelo portal do RH.</p>
+                                <ul class="lista-beneficios">
+                                    <li>Carências reduzidas a partir de 30 vidas</li>
+                                    <li>Programas de saúde ocupacional</li>
+                                    <li>Inclusão e exclusão de colaboradores online</li>
+                                </ul>
+                            </article>
+                        </li>
+                    </ul>
+                    <p>
+                        <a class="botao botao--primario" href="contato.html">Solicitar cotação de um plano</a>
+                    </p>
+                </div>
+            </section>
+            <section class="secao" aria-labelledby="titulo-carencias">
+                <div class="container">
+                    <h2 id="titulo-carencias">Prazos de carência e coberturas</h2>
+                    <p id="explica-carencia">
+                        Carência é o tempo que você espera, depois de contratar o plano, para usar cada tipo de
+                        atendimento. Os prazos abaixo seguem os limites máximos definidos pela ANS.
+                    </p>
+                    <section class="tabela-rolagem" tabindex="0" aria-labelledby="legenda-tabela" aria-describedby="explica-carencia">
+                        <table class="tabela">
+                            <caption id="legenda-tabela">Prazos de carência por tipo de atendimento</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Tipo de atendimento</th>
+                                    <th scope="col">Prazo de carência</th>
+                                    <th scope="col">O que está coberto</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Urgência e emergência</th>
+                                    <td>24 horas</td>
+                                    <td>Pronto-socorro, acidentes e risco imediato à vida</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Consultas</th>
+                                    <td>30 dias</td>
+                                    <td>Consultas com clínico geral e especialistas</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Exames simples</th>
+                                    <td>30 dias</td>
+                                    <td>Exames de sangue, urina e raio-X</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Exames complexos</th>
+                                    <td>180 dias</td>
+                                    <td>Ressonância, tomografia e exames especiais</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Internações e cirurgias</th>
+                                    <td>180 dias</td>
+                                    <td>Internação clínica e cirúrgica</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Parto</th>
+                                    <td>300 dias</td>
+                                    <td>Parto a termo (após 38 semanas de gestação)</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Doenças ou lesões preexistentes</th>
+                                    <td>24 meses</td>
+                                    <td>Cobertura parcial temporária para procedimentos de alta complexidade</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+                </div>
+            </section>
+            <section class="secao secao--alternada" aria-labelledby="titulo-glossario">
+                <div class="container">
+                    <h2 id="titulo-glossario">Entenda os termos do plano</h2>
+                    <dl class="glossario">
+                        <dt>Carência</dt>
+                        <dd>Tempo de espera entre a contratação e o direito de usar um tipo de atendimento.</dd>
+                        <dt>Coparticipação</dt>
+                        <dd>Pequeno valor que você paga a cada consulta ou exame, além da mensalidade.</dd>
+                        <dt>Rede credenciada</dt>
+                        <dd>Lista de médicos, clínicas e hospitais que atendem pelo seu plano.</dd>
+                        <dt>Cobertura parcial temporária</dt>
+                        <dd>Período em que procedimentos complexos ligados a uma doença preexistente ainda não são cobertos.</dd>
+                    </dl>
+                </div>
+            </section>
+        </main>
+
+        <footer class="rodape">
+            <div class="container rodape__grade">
+                <section aria-labelledby="rodape-empresa">
+                    <h2 id="rodape-empresa" class="rodape__titulo">Umbrella Care</h2>
+                    <p>Operadora fictícia criada para fins de estudo. Registro ANS nº 000.000 (ilustrativo).</p>
+                    <p>Av. Exemplo, 1000, Recife, PE.</p>
+                </section>
+                <section aria-labelledby="rodape-ouvidoria">
+                    <h2 id="rodape-ouvidoria" class="rodape__titulo">Ouvidoria</h2>
+                    <p>Segunda a sexta, das 8h às 18h.</p>
+                    <p><a href="tel:+5508000000001">0800&nbsp;000&nbsp;0001</a></p>
+                    <p><a href="mailto:ouvidoria@umbrellacare.example">ouvidoria@umbrellacare.example</a></p>
+                </section>
+                <section aria-labelledby="rodape-emergencia">
+                    <h2 id="rodape-emergencia" class="rodape__titulo">Emergência</h2>
+                    <p>SAMU: <a href="tel:192">192</a></p>
+                    <p>Central 24 horas: <a href="tel:+5508000000000">0800&nbsp;000&nbsp;0000</a></p>
+                </section>
+            </div>
+            <small>&copy; <span id="ano-atual">2026</span> Umbrella Care. Todos os direitos reservados.</small>
+        </footer>
+    </body>
+</html>

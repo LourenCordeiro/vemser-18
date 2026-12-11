@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Solicite uma cotação de plano de saúde ou atendimento ao beneficiário da Umbrella Care.">
+        <title>Cotação e atendimento | Umbrella Care</title>
+        <link rel="icon" href="favicon.ico" type="image/x-icon">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+        <link rel="stylesheet" href="css/style.css">
+        <script src="js/script.js" defer></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+        <header class="cabecalho">
+            <div class="container cabecalho__topo">
+                <a href="index.html" class="logo">
+                    <img src="img/logo.svg" alt="Umbrella Care, página inicial" width="220" height="56">
+                </a>
+                <nav aria-label="Principal">
+                    <ul class="menu">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="planos.html">Planos e coberturas</a></li>
+                        <li><a href="contato.html" aria-current="page">Cotação e atendimento</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="barra-acessibilidade">
+                <div class="container barra-acessibilidade__conteudo" role="group" aria-labelledby="titulo-acessibilidade">
+                    <span id="titulo-acessibilidade" class="barra-acessibilidade__titulo">Acessibilidade:</span>
+                    <button type="button" class="botao-acessibilidade" id="btn-aumentar-fonte">
+                        A+ <span class="sr-only">Aumentar texto</span>
+                    </button>
+                    <button type="button" class="botao-acessibilidade" id="btn-diminuir-fonte">
+                        A- <span class="sr-only">Diminuir texto</span>
+                    </button>
+                    <button type="button" class="botao-acessibilidade" id="btn-contraste" aria-pressed="false">
+                        Alto contraste
+                    </button>
+                    <button type="button" class="botao-acessibilidade" id="btn-tema" aria-pressed="false">
+                        Tema claro
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main id="conteudo-principal" tabindex="-1">
+            <section class="hero" aria-labelledby="titulo-pagina">
+                <div class="container hero__grade">
+                    <div>
+                        <h1 id="titulo-pagina">Cotação e atendimento</h1>
+                        <p class="hero__texto">
+                            Peça uma proposta de plano ou fale com a nossa equipe de atendimento ao beneficiário.
+                            Respondemos em até 1 dia útil.
+                        </p>
+                    </div>
+                    <img src="img/contato.jpeg" alt="" width="480" height="240" class="hero__imagem">
+                </div>
+            </section>
+
+            <section class="secao" aria-labelledby="titulo-form">
+                <div class="container">
+                    <h2 id="titulo-form">Formulário de solicitação</h2>
+                    <p id="instrucoes-form">
+                        Campos marcados com <span aria-hidden="true">*</span> são obrigatórios.
+                    </p>
+                    <form id="form-solicitacao" class="formulario" action="#" method="post"
+                          aria-labelledby="titulo-form" aria-describedby="instrucoes-form">
+                        <fieldset class="formulario__grupo">
+                            <legend>Dados pessoais</legend>
+
+                            <div class="campo">
+                                <label for="nome">Nome completo <span aria-hidden="true">*</span></label>
+                                <input type="text" id="nome" name="nome" autocomplete="name"
+                                       required aria-required="true" minlength="3"
+                                       aria-describedby="erro-nome"
+                                       data-mensagem="Informe seu nome completo, com pelo menos 3 letras.">
+                                <span class="erro" id="erro-nome"></span>
+                            </div>
+
+                            <div class="campo">
+                                <label for="cpf">CPF <span aria-hidden="true">*</span></label>
+                                <input type="text" id="cpf" name="cpf" inputmode="numeric" autocomplete="off"
+                                       required aria-required="true" maxlength="14"
+                                       pattern="\d{3}\.?\d{3}\.?\d{3}-?\d{2}"
+                                       aria-describedby="dica-cpf erro-cpf"
+                                       data-mensagem="CPF inválido. Digite os 11 números, por exemplo 123.456.789-09.">
+                                <span class="dica" id="dica-cpf">Só números ou no formato 000.000.000-00.</span>
+                                <span class="erro" id="erro-cpf"></span>
+                            </div>
+
+                            <div class="campo">
+                                <label for="nascimento">Data de nascimento <span aria-hidden="true">*</span></label>
+                                <input type="date" id="nascimento" name="nascimento" autocomplete="bday"
+                                       required aria-required="true"
+                                       aria-describedby="erro-nascimento"
+                                       data-mensagem="Informe sua data de nascimento.">
+                                <span class="erro" id="erro-nascimento"></span>
+                            </div>
+                        </fieldset>
+                        <fieldset class="formulario__grupo">
+                            <legend>Como falamos com você</legend>
+
+                            <div class="campo">
+                                <label for="email">E-mail <span aria-hidden="true">*</span></label>
+                                <input type="email" id="email" name="email" autocomplete="email" inputmode="email"
+                                       required aria-required="true"
+                                       aria-describedby="dica-email erro-email"
+                                       data-mensagem="E-mail inválido. Use o formato nome@exemplo.com.">
+                                <span class="dica" id="dica-email">Exemplo: maria@exemplo.com</span>
+                                <span class="erro" id="erro-email"></span>
+                            </div>
+
+                            <div class="campo">
+                                <label for="telefone">Telefone com DDD <span aria-hidden="true">*</span></label>
+                                <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="tel"
+                                       required aria-required="true"
+                                       pattern="\(?\d{2}\)?\s?\d{4,5}-?\d{4}"
+                                       aria-describedby="dica-telefone erro-telefone"
+                                       data-mensagem="Telefone inválido. Inclua o DDD, por exemplo (81) 99999-0000.">
+                                <span class="dica" id="dica-telefone">Exemplo: (81) 99999-0000</span>
+                                <span class="erro" id="erro-telefone"></span>
+                            </div>
+
+                            <div class="campo">
+                                <label for="cep">CEP <span aria-hidden="true">*</span></label>
+                                <input type="text" id="cep" name="cep" inputmode="numeric" autocomplete="postal-code"
+                                       required aria-required="true" maxlength="9"
+                                       pattern="\d{5}-?\d{3}"
+                                       aria-describedby="dica-cep erro-cep"
+                                       data-mensagem="CEP inválido. Digite os 8 números, por exemplo 50000-000.">
+                                <span class="dica" id="dica-cep">Usamos o CEP para mostrar a rede credenciada perto de você.</span>
+                                <span class="erro" id="erro-cep"></span>
+                            </div>
+                        </fieldset>
+                        <fieldset class="formulario__grupo" aria-describedby="erro-tipo">
+                            <legend>O que você precisa? <span aria-hidden="true">*</span></legend>
+
+                            <div class="opcao">
+                                <input type="radio" id="tipo-cotacao" name="tipo" value="cotacao" required
+                                       data-mensagem="Escolha o tipo de solicitação.">
+                                <label for="tipo-cotacao">Cotação de um novo plano</label>
+                            </div>
+                            <div class="opcao">
+                                <input type="radio" id="tipo-atendimento" name="tipo" value="atendimento">
+                                <label for="tipo-atendimento">Atendimento para quem já é beneficiário</label>
+                            </div>
+                            <span class="erro" id="erro-tipo"></span>
+                        </fieldset>
+                        <fieldset class="formulario__grupo" aria-describedby="erro-modalidade">
+                            <legend>Modalidade de interesse <span aria-hidden="true">*</span></legend>
+
+                            <div class="opcao">
+                                <input type="radio" id="modalidade-individual" name="modalidade" value="individual" required
+                                       data-mensagem="Escolha uma modalidade de plano.">
+                                <label for="modalidade-individual">Individual</label>
+                            </div>
+                            <div class="opcao">
+                                <input type="radio" id="modalidade-familiar" name="modalidade" value="familiar">
+                                <label for="modalidade-familiar">Familiar</label>
+                            </div>
+                            <div class="opcao">
+                                <input type="radio" id="modalidade-empresarial" name="modalidade" value="empresarial">
+                                <label for="modalidade-empresarial">Empresarial</label>
+                            </div>
+                            <span class="erro" id="erro-modalidade"></span>
+                        </fieldset>
+                        <fieldset class="formulario__grupo">
+                            <legend>Detalhes</legend>
+
+                            <div class="campo">
+                                <label for="vidas">Quantas pessoas farão parte do plano? <span aria-hidden="true">*</span></label>
+                                <input type="number" id="vidas" name="vidas" inputmode="numeric"
+                                       min="1" max="999" value="1"
+                                       required aria-required="true"
+                                       aria-describedby="erro-vidas"
+                                       data-mensagem="Informe um número de pessoas entre 1 e 999.">
+                                <span class="erro" id="erro-vidas"></span>
+                            </div>
+
+                            <div class="campo">
+                                <label for="mensagem">Mensagem (opcional)</label>
+                                <textarea id="mensagem" name="mensagem" rows="5" maxlength="500"
+                                          aria-describedby="dica-mensagem"></textarea>
+                                <span class="dica" id="dica-mensagem">
+                                    Conte o que precisa. Não escreva dados sensíveis de saúde aqui. Até 500 caracteres.
+                                </span>
+                            </div>
+                        </fieldset>
+                        <div class="opcao opcao--confirmacao">
+                            <input type="checkbox" id="confirmacao" name="confirmacao" required aria-required="true"
+                                   aria-describedby="erro-confirmacao"
+                                   data-mensagem="Marque esta opção para confirmar que revisou seus dados.">
+                            <label for="confirmacao">
+                                Revisei meus dados e autorizo a Umbrella Care a entrar em contato. <span aria-hidden="true">*</span>
+                            </label>
+                        </div>
+                        <span class="erro" id="erro-confirmacao"></span>
+
+                        <button type="submit" class="botao botao--primario">Enviar solicitação</button>
+                        <div id="mensagem-envio" class="mensagem-envio" role="status"></div>
+                    </form>
+                </div>
+            </section>
+        </main>
+        <footer class="rodape">
+            <div class="container rodape__grade">
+                <section aria-labelledby="rodape-empresa">
+                    <h2 id="rodape-empresa" class="rodape__titulo">Umbrella Care</h2>
+                    <p>Operadora fictícia criada para fins de estudo. Registro ANS nº 000.000 (ilustrativo).</p>
+                    <p>Av. Exemplo, 1000, Recife, PE.</p>
+                </section>
+                <section aria-labelledby="rodape-ouvidoria">
+                    <h2 id="rodape-ouvidoria" class="rodape__titulo">Ouvidoria</h2>
+                    <p>Segunda a sexta, das 8h às 18h.</p>
+                    <p><a href="tel:+5508000000001">0800&nbsp;000&nbsp;0001</a></p>
+                    <p><a href="mailto:ouvidoria@umbrellacare.example">ouvidoria@umbrellacare.example</a></p>
+                </section>
+                <section aria-labelledby="rodape-emergencia">
+                    <h2 id="rodape-emergencia" class="rodape__titulo">Emergência</h2>
+                    <p>SAMU: <a href="tel:192">192</a></p>
+                    <p>Central 24 horas: <a href="tel:+5508000000000">0800&nbsp;000&nbsp;0000</a></p>
+                </section>
+            </div>
+            <small>&copy; <span id="ano-atual">2026</span> Umbrella Care. Todos os direitos reservados.</small>
+        </footer>
+    </body>
+</html>
