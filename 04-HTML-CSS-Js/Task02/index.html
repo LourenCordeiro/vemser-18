@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="claro">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rádio Onda 90 FM: discoteca vintage de rock, pop e indie dos anos 90 com prévias das músicas e pedidos pelo WhatsApp.">
+    <meta name="theme-color" content="#F3E9D2">
+    <title>Rádio Onda 90 FM | Os hits que marcaram a década</title>
+
+    <script>
+      (function () {
+        var raiz = document.documentElement;
+        try {
+          var tema = localStorage.getItem('onda90:tema');
+          var contraste = localStorage.getItem('onda90:alto-contraste');
+          if (!tema) tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+          if (contraste === null) contraste = String(matchMedia('(prefers-contrast: more)').matches);
+          raiz.dataset.tema = tema;
+          if (contraste === 'true') raiz.classList.add('alto-contraste');
+        } catch (e) {
+          raiz.dataset.tema = 'claro';
+        }
+      })();
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://itunes.apple.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&family=VT323&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+
+    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+    <header class="header">
+      <div class="container header-content">
+        <a href="#conteudo-principal" class="logo" aria-label="Rádio Onda 90 FM - Início">
+          <span aria-hidden="true">📻</span> Onda<span class="logo-destaque">90</span><span class="logo-fm">FM</span>
+        </a>
+
+        <nav aria-label="Navegação principal">
+          <button
+            type="button"
+            class="menu-toggle"
+            id="btn-menu"
+            aria-expanded="false"
+            aria-controls="menu-lista"
+            aria-label="Abrir menu de navegação"
+          >
+            <span aria-hidden="true">☰</span>
+          </button>
+
+          <ul class="nav-list" id="menu-lista">
+            <li><a href="#discoteca">Discoteca</a></li>
+            <li><a href="#pedido">Peça sua música</a></li>
+            <li>
+              <a
+                href="https://wa.me/5581999999999?text=Ol%C3%A1%2C%20Onda%2090!%20Quero%20mandar%20um%20al%C3%B4%20no%20ar."
+                data-whatsapp="Olá, Onda 90! Quero mandar um alô no ar."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-whatsapp"
+                aria-label="WhatsApp da rádio (abre em nova aba)"
+              >
+                WhatsApp
+              </a>
+            </li>
+            <li>
+              <button type="button" id="btn-tema" class="btn-outline" aria-pressed="false">
+                Modo escuro
+              </button>
+            </li>
+            <li>
+              <button type="button" id="btn-contraste" class="btn-outline" aria-pressed="false">
+                Alto contraste
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div class="faixa-retro" aria-hidden="true"></div>
+    </header>
+
+    <main id="conteudo-principal" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-titulo">
+        <div class="container hero-grid">
+          <div class="hero-texto">
+            <p class="hero-sobretitulo">No seu dial desde 1994</p>
+            <h1 id="hero-titulo">Os hits que marcaram os anos 90, direto da fita cassete.</h1>
+            <p>
+              Rock, pop e indie do jeitinho que tocava na rádio. Escolha um disco,
+              ouça uma prévia e peça sua música para tocar no ar.
+            </p>
+            <a href="#discoteca" class="btn-primary">Abrir a discoteca</a>
+          </div>
+
+          <section class="radio" id="radio" aria-labelledby="radio-titulo">
+            <h2 id="radio-titulo" class="sr-only">Player da rádio</h2>
+            <div class="radio-antena" aria-hidden="true"></div>
+
+            <div class="radio-corpo">
+                <p class="radio-marca" aria-hidden="true">Onda 90</p>
+                <div class="radio-falante" aria-hidden="true"></div>
+
+              <div class="radio-painel">
+                <div class="radio-display">
+                  <div class="display-topo">
+                    <span>90.9 <abbr title="Frequência Modulada">FM</abbr></span>
+                    <span class="display-eq" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span><span></span>
+                    </span>
+                  </div>
+                  <p class="display-faixa" id="display-faixa">Sintonize uma música</p>
+                  <p class="display-artista" id="display-artista">Escolha um disco na discoteca</p>
+                  <progress id="progresso" max="30" value="0" aria-label="Progresso da prévia"></progress>
+                  <p class="display-tempo">
+                    <span id="tempo-atual">0:00</span> / <span id="tempo-total">0:30</span>
+                  </p>
+                </div>
+
+                <div class="radio-dial" aria-hidden="true">
+                  <div class="dial-escala">
+                    <span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span>
+                  </div>
+                  <div class="dial-agulha" id="dial-agulha"></div>
+                </div>
+
+                <div class="radio-controles" role="group" aria-label="Controles do player">
+                  <button type="button" class="btn-radio" id="btn-anterior" aria-label="Faixa anterior">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
+                  </button>
+                  <button type="button" class="btn-radio btn-radio-play" id="btn-play" aria-label="Tocar" data-tocando="false">
+                    <svg class="icone-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4v16l13-8z"/></svg>
+                    <svg class="icone-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+                  </button>
+                  <button type="button" class="btn-radio" id="btn-proxima" aria-label="Próxima faixa">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>
+                  </button>
+                </div>
+
+                <div class="radio-volume">
+                  <label for="volume">Volume</label>
+                  <input type="range" id="volume" min="0" max="100" step="5" value="80" aria-valuetext="80%">
+                </div>
+              </div>
+            </div>
+
+            <p id="status-player" class="sr-only" aria-live="polite"></p>
+          </section>
+        </div>
+      </section>
+
+      <section id="discoteca" class="discoteca container" aria-labelledby="discoteca-titulo">
+        <div class="discoteca-header">
+          <div>
+            <h2 id="discoteca-titulo">Discoteca da Onda 90</h2>
+            <p>Filtre por estilo ou busque qualquer música. As prévias têm 30 segundos.</p>
+          </div>
+
+          <form id="form-busca" class="form-busca" role="search" novalidate>
+            <label for="termo-busca">Buscar música ou artista</label>
+            <div class="busca-linha">
+              <input
+                type="search"
+                id="termo-busca"
+                name="termo"
+                required
+                minlength="2"
+                autocomplete="off"
+                placeholder="Ex.: The Cranberries"
+                aria-describedby="erro-termo-busca"
+              >
+              <button type="submit" id="btn-buscar" class="btn-secondary">Buscar</button>
+            </div>
+            <span class="mensagem-erro" id="erro-termo-busca" role="alert"></span>
+          </form>
+
+          <div class="filtros-grupo" role="group" aria-label="Filtrar por estilo">
+            <button type="button" class="btn-filtro" data-filtro="todos" aria-pressed="true">Todos</button>
+            <button type="button" class="btn-filtro" data-filtro="rock" aria-pressed="false">Rock</button>
+            <button type="button" class="btn-filtro" data-filtro="pop" aria-pressed="false">Pop</button>
+            <button type="button" class="btn-filtro" data-filtro="indie" aria-pressed="false">Indie</button>
+          </div>
+        </div>
+
+        <p id="status-discoteca" class="sr-only" aria-live="polite"></p>
+        <p id="aviso-discoteca" class="aviso" hidden></p>
+
+        <div class="carrossel">
+            <div class="carrossel-controles">
+              <p class="carrossel-posicao" id="carrossel-posicao" aria-hidden="true"></p>
+              <button
+                type="button"
+                class="btn-carrossel"
+                id="btn-carrossel-anterior"
+                aria-controls="lista-musicas"
+                aria-label="Músicas anteriores"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.5 4 7.5 12l8 8 1.5-1.5L10.5 12 17 5.5z"/></svg>
+              </button>
+              <button
+                type="button"
+                class="btn-carrossel"
+                id="btn-carrossel-proximo"
+                aria-controls="lista-musicas"
+                aria-label="Próximas músicas"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 4 7 5.5 13.5 12 7 18.5 8.5 20l8-8z"/></svg>
+              </button>
+            </div>
+            <ul
+              class="cards-grid"
+              id="lista-musicas"
+              tabindex="0"
+              aria-busy="true"
+              aria-label="Músicas da discoteca (role para o lado)"
+            ></ul>
+          </div>
+
+        <noscript>
+          <p class="aviso">Ative o JavaScript para carregar a discoteca e ouvir as prévias.</p>
+        </noscript>
+      </section>
+
+      <template id="template-card">
+        <li class="card-item">
+          <article class="card-musica">
+            <div class="card-capa">
+              <img class="card-img" src="" alt="" width="300" height="300" loading="lazy" decoding="async">
+              <span class="card-no-ar">
+                <span class="card-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                No ar
+              </span>
+            </div>
+            <div class="card-corpo">
+              <span class="badge"></span>
+              <h3 class="card-titulo"></h3>
+              <p class="card-artista"></p>
+              <p class="card-album"></p>
+              <div class="card-acoes">
+                <button type="button" class="btn-primary btn-tocar">
+                  <span class="icone" aria-hidden="true">▶︎</span>
+                  <span class="btn-texto">Ouvir prévia</span>
+                </button>
+                <button type="button" class="btn-outline btn-pedir">Pedir no ar</button>
+              </div>
+              <a class="card-link" href="#" target="_blank" rel="noopener noreferrer">Ver na Apple Music ↗</a>
+            </div>
+          </article>
+        </li>
+      </template>
+
+      <section id="pedido" class="secao-form" aria-labelledby="pedido-titulo">
+        <div class="container">
+          <div class="form-wrapper">
+            <h2 id="pedido-titulo">Peça sua música</h2>
+            <p>
+              Preencha o pedido e nós montamos a mensagem no WhatsApp da rádio.
+              Campos com <span aria-hidden="true">*</span><span class="sr-only">asterisco</span> são obrigatórios.
+            </p>
+
+            <form id="form-pedido" novalidate>
+              <fieldset>
+                <legend>1. Quem está pedindo</legend>
+                <div class="form-grid">
+                  <div class="campo">
+                    <label for="nome">Seu nome <span aria-hidden="true">*</span></label>
+                    <input
+                      type="text"
+                      id="nome"
+                      name="nome"
+                      required
+                      minlength="2"
+                      autocomplete="given-name"
+                      aria-describedby="erro-nome"
+                    >
+                    <span class="mensagem-erro" id="erro-nome" role="alert"></span>
+                  </div>
+
+                  <div class="campo">
+                    <label for="cidade">Cidade <span class="opcional">(opcional)</span></label>
+                    <input type="text" id="cidade" name="cidade" autocomplete="address-level2">
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>2. O que vai tocar</legend>
+                <div class="form-grid">
+                  <div class="campo">
+                    <label for="musica">Música <span aria-hidden="true">*</span></label>
+                    <input type="text" id="musica" name="musica" required aria-describedby="erro-musica">
+                    <span class="mensagem-erro" id="erro-musica" role="alert"></span>
+                  </div>
+
+                  <div class="campo">
+                    <label for="artista">Artista ou banda <span aria-hidden="true">*</span></label>
+                    <input type="text" id="artista" name="artista" required aria-describedby="erro-artista">
+                    <span class="mensagem-erro" id="erro-artista" role="alert"></span>
+                  </div>
+                </div>
+
+                <fieldset class="fieldset-interno" id="grupo-turno" aria-describedby="erro-turno">
+                  <legend>Quando você quer ouvir? <span aria-hidden="true">*</span></legend>
+                  <div class="radio-grupo">
+                    <label><input type="radio" name="turno" id="turno-manha" value="manha" required> Manhã</label>
+                    <label><input type="radio" name="turno" id="turno-tarde" value="tarde"> Tarde</label>
+                    <label><input type="radio" name="turno" id="turno-noite" value="noite"> Noite</label>
+                  </div>
+                  <span class="mensagem-erro" id="erro-turno" role="alert"></span>
+                </fieldset>
+              </fieldset>
+
+              <fieldset>
+                <legend>3. Recado no ar</legend>
+                <div class="campo">
+                  <label for="dedicatoria">Dedicatória <span class="opcional">(opcional)</span></label>
+                  <textarea
+                    id="dedicatoria"
+                    name="dedicatoria"
+                    rows="3"
+                    maxlength="200"
+                    placeholder="Ex.: Para a turma do colégio que gravava fita do rádio!"
+                    aria-describedby="dica-dedicatoria"
+                  ></textarea>
+                  <p class="dica" id="dica-dedicatoria">
+                    Até 200 caracteres. <span id="contador-dedicatoria" aria-hidden="true">0/200</span>
+                  </p>
+                </div>
+              </fieldset>
+
+              <button type="submit" class="btn-primary btn-submit">
+                Enviar pedido pelo WhatsApp
+                <span class="sr-only">(abre em nova aba)</span>
+              </button>
+            </form>
+
+            <div id="feedback-pedido" class="feedback-box" role="status" tabindex="-1" hidden></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>Rádio Onda 90 FM &copy; <span id="ano-atual"></span> — Projeto Didático Vanilla Web (HTML5, CSS3, JS ES6+)</p>
+        <p class="footer-credito">
+          Prévias e capas fornecidas pela
+          <a href="https://performance-partners.apple.com/search-api" target="_blank" rel="noopener noreferrer">iTunes Search API<span class="sr-only"> (abre em nova aba)</span></a>.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
