@@ -1,0 +1,80 @@
+/* 1) Importa o Tailwind v4 (não existe mais tailwind.config.js obrigatório) */
+@import "tailwindcss";
+
+/* 2) Paleta do museu: tons pastel + azul claro + dourado de moldura.
+   Cada variável --color-X vira classes como bg-X, text-X, border-X. */
+@theme {
+  --color-marfim: #fbf8f1;
+  --color-pergaminho: #f4eedf;
+
+  --color-ceu-50: #f2f8fd;
+  --color-ceu-100: #e3eff9;
+  --color-ceu-200: #cadff2;
+  --color-ceu-300: #a6c8e8;
+  --color-ceu-400: #7eaad8;
+  --color-ceu-600: #4b79a8;
+  --color-ceu-800: #2b4766;
+  --color-ceu-900: #1f3550;
+
+  --color-ouro-claro: #eadbb5;
+  --color-ouro: #c9a96e;
+  --color-ouro-escuro: #937343;
+
+  --color-lavanda: #ebe7f6;
+  --color-menta: #e2f2ea;
+  --color-rosa-po: #f7e6e3;
+}
+
+/* 3) "inline" porque as fontes vêm de variáveis criadas pelo next/font no layout */
+@theme inline {
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+/* 4) Classes reutilizáveis que seriam longas demais em Tailwind puro */
+@layer components {
+  /* Parede do museu: papel de parede com losangos bem suaves */
+  .parede-museu {
+    background-color: var(--color-marfim);
+    background-image:
+      linear-gradient(45deg, rgb(202 223 242 / 0.25) 25%, transparent 25%),
+      linear-gradient(-45deg, rgb(202 223 242 / 0.25) 25%, transparent 25%);
+    background-size: 48px 48px;
+  }
+
+  /* Cornija do HEADER: frisos dourados empilhados, como o topo de um retábulo */
+  .cornija {
+    border-bottom: 6px double var(--color-ouro);
+    box-shadow:
+      0 2px 0 var(--color-marfim),
+      0 4px 0 var(--color-ouro-claro),
+      0 10px 18px -8px rgb(43 71 102 / 0.25);
+  }
+
+  /* Plinto do FOOTER: base em degraus, como o pedestal de uma estátua */
+  .plinto {
+    border-top: 3px solid var(--color-ouro);
+    box-shadow:
+      inset 0 3px 0 var(--color-marfim),
+      inset 0 6px 0 var(--color-ouro-claro),
+      0 -10px 18px -10px rgb(43 71 102 / 0.25);
+  }
+
+  /* Moldura dourada dos quadros (cards de conteúdo) */
+  .moldura-dourada {
+    border: 10px solid transparent;
+    border-image: linear-gradient(
+        135deg,
+        var(--color-ouro-claro),
+        var(--color-ouro) 30%,
+        var(--color-ouro-escuro) 50%,
+        var(--color-ouro) 70%,
+        var(--color-ouro-claro)
+      )
+      1;
+    box-shadow:
+      inset 0 0 0 2px var(--color-marfim),
+      inset 0 0 0 4px var(--color-ouro-claro),
+      0 12px 24px -12px rgb(43 71 102 / 0.35);
+  }
+}
